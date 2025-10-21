@@ -1,0 +1,15 @@
+services:
+  frontend:
+    image: academico-frontend:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: academico-frontend
+    # Map host 4200 -> container 80 so the app is reachable at http://localhost:4200
+    ports:
+      - "4200:80"
+    # Use host.docker.internal to reach backend running on host machine (e.g., java -jar target/...).
+    # Mount the nginx config from the same folder (when running docker-compose inside `frontend`).
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
